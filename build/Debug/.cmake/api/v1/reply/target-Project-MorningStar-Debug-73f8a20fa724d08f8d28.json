@@ -13,6 +13,7 @@
 			"add_executable",
 			"target_link_options",
 			"include",
+			"target_link_libraries",
 			"target_compile_options",
 			"target_compile_definitions",
 			"target_include_directories",
@@ -53,18 +54,24 @@
 			},
 			{
 				"command" : 3,
+				"file" : 0,
+				"line" : 66,
+				"parent" : 0
+			},
+			{
+				"command" : 4,
 				"file" : 1,
 				"line" : 5,
 				"parent" : 3
 			},
 			{
-				"command" : 4,
+				"command" : 5,
 				"file" : 1,
 				"line" : 92,
 				"parent" : 3
 			},
 			{
-				"command" : 5,
+				"command" : 6,
 				"file" : 1,
 				"line" : 88,
 				"parent" : 3
@@ -77,13 +84,13 @@
 			},
 			{
 				"file" : 2,
-				"parent" : 8
+				"parent" : 9
 			},
 			{
-				"command" : 6,
+				"command" : 7,
 				"file" : 2,
 				"line" : 2,
-				"parent" : 9
+				"parent" : 10
 			}
 		]
 	},
@@ -92,6 +99,21 @@
 		"major" : 2,
 		"minor" : 11
 	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "flash-ops::@9820d4f70554d46ca88a"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "serial-pc::@32e2caaa8d7b18011128"
+		}
+	],
 	"compileGroups" : 
 	[
 		{
@@ -101,78 +123,90 @@
 					"fragment" : "-fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mcpu=cortex-m4"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mfpu=fpv4-sp-d16"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mfloat-abi=hard"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mlittle-endian"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mthumb"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-std=gnu11"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-fstack-usage"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wall"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wextra"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wpedantic"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wno-unused-parameter"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-O0"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-g3"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-ggdb"
 				}
 			],
 			"defines" : 
 			[
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "DEBUG"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "RTE_DEVICE_STARTUP_STM32F4XX"
 				}
 			],
 			"includes" : 
 			[
 				{
-					"backtrace" : 7,
+					"backtrace" : 8,
 					"path" : "D:/_Programming/Firmware/Project-MorningStar/Inc"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
 				}
 			],
 			"language" : "C",
@@ -187,94 +221,106 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mcpu=cortex-m4"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mfpu=fpv4-sp-d16"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mfloat-abi=hard"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mlittle-endian"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-mthumb"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-std=gnu11"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-fstack-usage"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wall"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wextra"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wpedantic"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-Wno-unused-parameter"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-O0"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-g3"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-ggdb"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-x"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "assembler-with-cpp"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-MMD"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 6,
 					"fragment" : "-MP"
 				}
 			],
 			"defines" : 
 			[
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "DEBUG"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "RTE_DEVICE_STARTUP_STM32F4XX"
 				}
 			],
 			"includes" : 
 			[
 				{
-					"backtrace" : 7,
+					"backtrace" : 8,
 					"path" : "D:/_Programming/Firmware/Project-MorningStar/Inc"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
 				}
 			],
 			"language" : "ASM",
@@ -282,6 +328,21 @@
 			[
 				3
 			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "flash-ops::@9820d4f70554d46ca88a"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "serial-pc::@32e2caaa8d7b18011128"
 		}
 	],
 	"id" : "Project-MorningStar::@6890427a1f51a3e7e1df",
@@ -382,10 +443,40 @@
 				"backtrace" : 4,
 				"fragment" : "-Wl,--print-memory-usage",
 				"role" : "flags"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "lib\\Flash_Operations-DD\\libflash-ops.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "lib\\SysTick_Delay-DD\\libsystick-tim-del.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "lib\\USART2_SP-DD\\libserial-pc.a",
+				"role" : "libraries"
 			}
 		],
 		"language" : "C"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "flash-ops::@9820d4f70554d46ca88a"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "serial-pc::@32e2caaa8d7b18011128"
+		}
+	],
 	"name" : "Project-MorningStar",
 	"nameOnDisk" : "Project-MorningStar.elf",
 	"paths" : 
@@ -415,40 +506,40 @@
 	"sources" : 
 	[
 		{
-			"backtrace" : 10,
+			"backtrace" : 11,
 			"backtraces" : 
 			[
-				10
+				11
 			],
 			"compileGroupIndex" : 0,
 			"path" : "Src/syscall.c",
 			"sourceGroupIndex" : 0
 		},
 		{
-			"backtrace" : 10,
+			"backtrace" : 11,
 			"backtraces" : 
 			[
-				10
+				11
 			],
 			"compileGroupIndex" : 0,
 			"path" : "Src/sysmem.c",
 			"sourceGroupIndex" : 0
 		},
 		{
-			"backtrace" : 10,
+			"backtrace" : 11,
 			"backtraces" : 
 			[
-				10
+				11
 			],
 			"compileGroupIndex" : 0,
 			"path" : "Src/main.c",
 			"sourceGroupIndex" : 0
 		},
 		{
-			"backtrace" : 10,
+			"backtrace" : 11,
 			"backtraces" : 
 			[
-				10
+				11
 			],
 			"compileGroupIndex" : 1,
 			"path" : "Src/startup_stm32f401xx.S",

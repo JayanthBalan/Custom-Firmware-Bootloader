@@ -1,7 +1,10 @@
 {
 	"InstallScripts" : 
 	[
-		"D:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake"
+		"D:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake",
+		"D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/cmake_install.cmake",
+		"D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/cmake_install.cmake",
+		"D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

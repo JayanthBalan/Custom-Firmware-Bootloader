@@ -1,0 +1,139 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2,
+						3
+					],
+					"jsonFile" : "directory-.-Debug-b5805d5c08fd3d92def4.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"build" : "lib/Flash_Operations-DD",
+					"jsonFile" : "directory-lib.Flash_Operations-DD-Debug-e4a77abc63d808e88e53.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "lib/Flash_Operations-DD",
+					"targetIndexes" : 
+					[
+						1
+					]
+				},
+				{
+					"build" : "lib/SysTick_Delay-DD",
+					"jsonFile" : "directory-lib.SysTick_Delay-DD-Debug-eb2c49a138dafb946239.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "lib/SysTick_Delay-DD",
+					"targetIndexes" : 
+					[
+						3
+					]
+				},
+				{
+					"build" : "lib/USART2_SP-DD",
+					"jsonFile" : "directory-lib.USART2_SP-DD-Debug-0ef207d25c06eb595f07.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "lib/USART2_SP-DD",
+					"targetIndexes" : 
+					[
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					],
+					"name" : "Project-MorningStar",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Project-MorningStar::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Project-MorningStar-Debug-73f8a20fa724d08f8d28.json",
+					"name" : "Project-MorningStar",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "flash-ops::@9820d4f70554d46ca88a",
+					"jsonFile" : "target-flash-ops-Debug-4de1a13f99a9ad457ecf.json",
+					"name" : "flash-ops",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "serial-pc::@32e2caaa8d7b18011128",
+					"jsonFile" : "target-serial-pc-Debug-3ddd904be465487ea7d1.json",
+					"name" : "serial-pc",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "systick-tim-del::@2ce09588b135b4c4e275",
+					"jsonFile" : "target-systick-tim-del-Debug-38d03a995c67580e6816.json",
+					"name" : "systick-tim-del",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
+		"source" : "D:/_Programming/Firmware/Project-MorningStar"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	}
+}

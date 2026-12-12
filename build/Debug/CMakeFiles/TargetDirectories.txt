@@ -1,3 +1,12 @@
 D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/Project-MorningStar.dir
 D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/edit_cache.dir
 D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/rebuild_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/CMakeFiles/edit_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/CMakeFiles/rebuild_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/CMakeFiles/systick-tim-del.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/CMakeFiles/edit_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/CMakeFiles/rebuild_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/CMakeFiles/serial-pc.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/CMakeFiles/edit_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/CMakeFiles/rebuild_cache.dir

@@ -47,18 +47,16 @@ cmake_ninja_workdir = D$:/_Programming/Firmware/Project-MorningStar/build/Debug/
 #############################################
 # Order-only phony target for Project-MorningStar
 
-build cmake_object_order_depends_target_Project-MorningStar: phony || .
+build cmake_object_order_depends_target_Project-MorningStar: phony || cmake_object_order_depends_target_flash-ops cmake_object_order_depends_target_serial-pc cmake_object_order_depends_target_systick-tim-del
 
 build CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj: C_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/syscall.c || cmake_object_order_depends_target_Project-MorningStar
   CONFIG = Debug
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\syscall.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
-  TARGET_COMPILE_PDB = CMakeFiles\Project-MorningStar.dir\
-  TARGET_PDB = Project-MorningStar.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
 build CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj: C_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/sysmem.c || cmake_object_order_depends_target_Project-MorningStar
@@ -66,11 +64,9 @@ build CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj: C_COMPILER__Project-M
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\sysmem.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
-  TARGET_COMPILE_PDB = CMakeFiles\Project-MorningStar.dir\
-  TARGET_PDB = Project-MorningStar.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
 build CMakeFiles/Project-MorningStar.dir/Src/main.c.obj: C_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/main.c || cmake_object_order_depends_target_Project-MorningStar
@@ -78,11 +74,9 @@ build CMakeFiles/Project-MorningStar.dir/Src/main.c.obj: C_COMPILER__Project-Mor
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\main.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
-  TARGET_COMPILE_PDB = CMakeFiles\Project-MorningStar.dir\
-  TARGET_PDB = Project-MorningStar.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
 build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/startup_stm32f401xx.S || cmake_object_order_depends_target_Project-MorningStar
@@ -90,11 +84,9 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\startup_stm32f401xx.S.obj.d
   FLAGS = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -x assembler-with-cpp -MMD -MP
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
-  TARGET_COMPILE_PDB = CMakeFiles\Project-MorningStar.dir\
-  TARGET_PDB = Project-MorningStar.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
 
@@ -105,16 +97,16 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
 #############################################
 # Link the executable Project-MorningStar.elf
 
-build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj | stm32f401xe_flash.ld
+build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj | lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Delay-DD/libsystick-tim-del.a lib/USART2_SP-DD/libserial-pc.a stm32f401xe_flash.ld || lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Delay-DD/libsystick-tim-del.a lib/USART2_SP-DD/libserial-pc.a
   CONFIG = Debug
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
   LINK_FLAGS = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -TD:/_Programming/Firmware/Project-MorningStar/build/Debug/stm32f401xe_flash.ld -Wl,-Map=D:/_Programming/Firmware/Project-MorningStar/build/Debug/Project-MorningStar.map -u _printf_float --specs=nosys.specs -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group -Wl,-z,max-page-size=8 -Wl,--print-memory-usage
+  LINK_LIBRARIES = lib/Flash_Operations-DD/libflash-ops.a  lib/SysTick_Delay-DD/libsystick-tim-del.a  lib/USART2_SP-DD/libserial-pc.a
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\Project-MorningStar.dir\
   TARGET_FILE = Project-MorningStar.elf
-  TARGET_PDB = Project-MorningStar.pdb
+  TARGET_PDB = Project-MorningStar.elf.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
 
@@ -142,9 +134,216 @@ build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 # =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target flash-ops
+
+
+#############################################
+# Order-only phony target for flash-ops
+
+build cmake_object_order_depends_target_flash-ops: phony || .
+
+build lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir/flash-ops.c.obj: C_COMPILER__flash-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/flash-ops.c || cmake_object_order_depends_target_flash-ops
+  CONFIG = Debug
+  DEP_FILE = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir\flash-ops.c.obj.d
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD
+  OBJECT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
+  OBJECT_FILE_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
+  TARGET_SUPPORT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target flash-ops
+
+
+#############################################
+# Link the static library lib\Flash_Operations-DD\libflash-ops.a
+
+build lib/Flash_Operations-DD/libflash-ops.a: C_STATIC_LIBRARY_LINKER__flash-ops_Debug lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir/flash-ops.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  OBJECT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = lib\Flash_Operations-DD\libflash-ops.a
+  TARGET_PDB = flash-ops.a.dbg
+  TARGET_SUPPORT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build lib/Flash_Operations-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\Flash_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build lib/Flash_Operations-DD/edit_cache: phony lib/Flash_Operations-DD/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build lib/Flash_Operations-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\Flash_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build lib/Flash_Operations-DD/rebuild_cache: phony lib/Flash_Operations-DD/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target systick-tim-del
+
+
+#############################################
+# Order-only phony target for systick-tim-del
+
+build cmake_object_order_depends_target_systick-tim-del: phony || .
+
+build lib/SysTick_Delay-DD/CMakeFiles/systick-tim-del.dir/timer-del.c.obj: C_COMPILER__systick-tim-del_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/timer-del.c || cmake_object_order_depends_target_systick-tim-del
+  CONFIG = Debug
+  DEP_FILE = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir\timer-del.c.obj.d
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD
+  OBJECT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  OBJECT_FILE_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  TARGET_SUPPORT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target systick-tim-del
+
+
+#############################################
+# Link the static library lib\SysTick_Delay-DD\libsystick-tim-del.a
+
+build lib/SysTick_Delay-DD/libsystick-tim-del.a: C_STATIC_LIBRARY_LINKER__systick-tim-del_Debug lib/SysTick_Delay-DD/CMakeFiles/systick-tim-del.dir/timer-del.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  OBJECT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = lib\SysTick_Delay-DD\libsystick-tim-del.a
+  TARGET_PDB = systick-tim-del.a.dbg
+  TARGET_SUPPORT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build lib/SysTick_Delay-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Delay-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build lib/SysTick_Delay-DD/edit_cache: phony lib/SysTick_Delay-DD/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build lib/SysTick_Delay-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Delay-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build lib/SysTick_Delay-DD/rebuild_cache: phony lib/SysTick_Delay-DD/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target serial-pc
+
+
+#############################################
+# Order-only phony target for serial-pc
+
+build cmake_object_order_depends_target_serial-pc: phony || .
+
+build lib/USART2_SP-DD/CMakeFiles/serial-pc.dir/serial-PC.c.obj: C_COMPILER__serial-pc_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/serial-PC.c || cmake_object_order_depends_target_serial-pc
+  CONFIG = Debug
+  DEP_FILE = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir\serial-PC.c.obj.d
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  OBJECT_FILE_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target serial-pc
+
+
+#############################################
+# Link the static library lib\USART2_SP-DD\libserial-pc.a
+
+build lib/USART2_SP-DD/libserial-pc.a: C_STATIC_LIBRARY_LINKER__serial-pc_Debug lib/USART2_SP-DD/CMakeFiles/serial-pc.dir/serial-PC.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = lib\USART2_SP-DD\libserial-pc.a
+  TARGET_PDB = serial-pc.a.dbg
+  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build lib/USART2_SP-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\USART2_SP-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build lib/USART2_SP-DD/edit_cache: phony lib/USART2_SP-DD/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build lib/USART2_SP-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\USART2_SP-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build lib/USART2_SP-DD/rebuild_cache: phony lib/USART2_SP-DD/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
 # Target aliases.
 
 build Project-MorningStar: phony Project-MorningStar.elf
+
+build flash-ops: phony lib/Flash_Operations-DD/libflash-ops.a
+
+build libflash-ops.a: phony lib/Flash_Operations-DD/libflash-ops.a
+
+build libserial-pc.a: phony lib/USART2_SP-DD/libserial-pc.a
+
+build libsystick-tim-del.a: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
+
+build serial-pc: phony lib/USART2_SP-DD/libserial-pc.a
+
+build systick-tim-del: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
 
 # =============================================================================
 # Folder targets.
@@ -154,7 +353,28 @@ build Project-MorningStar: phony Project-MorningStar.elf
 #############################################
 # Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug
 
-build all: phony Project-MorningStar.elf
+build all: phony Project-MorningStar.elf lib/Flash_Operations-DD/all lib/SysTick_Delay-DD/all lib/USART2_SP-DD/all
+
+# =============================================================================
+
+#############################################
+# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD
+
+build lib/Flash_Operations-DD/all: phony lib/Flash_Operations-DD/libflash-ops.a
+
+# =============================================================================
+
+#############################################
+# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD
+
+build lib/SysTick_Delay-DD/all: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
+
+# =============================================================================
+
+#############################################
+# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD
+
+build lib/USART2_SP-DD/all: phony lib/USART2_SP-DD/libserial-pc.a
 
 # =============================================================================
 # Built-in targets
@@ -163,14 +383,14 @@ build all: phony Project-MorningStar.elf
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja D$:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake: RERUN_CMAKE | C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystem.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestASMCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectASMLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectCLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld
+build build.ninja D$:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/cmake_install.cmake: RERUN_CMAKE | C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXCompiler.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystem.cmake.in C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestASMCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectASMLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectCLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld: phony
+build C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld: phony
 
 
 #############################################

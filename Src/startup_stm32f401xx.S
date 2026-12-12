@@ -139,7 +139,7 @@ g_pfnVectors:
   .word	DebugMon_Handler
   .word	0
   .word	PendSV_Handler
-  .word	SysTick_Handler
+  .word	SystickIntHandler
   .word	0                            			/* Reserved                                                                        */
   .word	EXTI16_PVD_IRQHandler        			/* EXTI Line 16 interrupt /PVD through EXTI line detection interrupt               */
   .word	TAMP_STAMP_IRQHandler        			/* Tamper and TimeStamp interrupts through the EXTI line                           */
