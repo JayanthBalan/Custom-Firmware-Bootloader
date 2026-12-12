@@ -1,0 +1,3 @@
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/Project-MorningStar.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/edit_cache.dir
+D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/rebuild_cache.dir
