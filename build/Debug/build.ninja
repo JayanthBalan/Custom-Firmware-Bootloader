@@ -47,14 +47,14 @@ cmake_ninja_workdir = D$:/_Programming/Firmware/Project-MorningStar/build/Debug/
 #############################################
 # Order-only phony target for Project-MorningStar
 
-build cmake_object_order_depends_target_Project-MorningStar: phony || cmake_object_order_depends_target_flash-ops cmake_object_order_depends_target_serial-pc cmake_object_order_depends_target_systick-tim-del
+build cmake_object_order_depends_target_Project-MorningStar: phony || cmake_object_order_depends_target_crc-ops cmake_object_order_depends_target_flash-ops cmake_object_order_depends_target_serial-pc-ops cmake_object_order_depends_target_systick-ops
 
 build CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj: C_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/syscall.c || cmake_object_order_depends_target_Project-MorningStar
   CONFIG = Debug
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\syscall.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
@@ -64,7 +64,7 @@ build CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj: C_COMPILER__Project-M
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\sysmem.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
@@ -74,7 +74,7 @@ build CMakeFiles/Project-MorningStar.dir/Src/main.c.obj: C_COMPILER__Project-Mor
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\main.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
@@ -84,7 +84,7 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
   DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
   DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\startup_stm32f401xx.S.obj.d
   FLAGS = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -x assembler-with-cpp -MMD -MP
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
@@ -97,11 +97,11 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
 #############################################
 # Link the executable Project-MorningStar.elf
 
-build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj | lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Delay-DD/libsystick-tim-del.a lib/USART2_SP-DD/libserial-pc.a stm32f401xe_flash.ld || lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Delay-DD/libsystick-tim-del.a lib/USART2_SP-DD/libserial-pc.a
+build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj | lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a lib/CRC_Operations-DD/libcrc-ops.a stm32f401xe_flash.ld || lib/CRC_Operations-DD/libcrc-ops.a lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a
   CONFIG = Debug
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
   LINK_FLAGS = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -TD:/_Programming/Firmware/Project-MorningStar/build/Debug/stm32f401xe_flash.ld -Wl,-Map=D:/_Programming/Firmware/Project-MorningStar/build/Debug/Project-MorningStar.map -u _printf_float --specs=nosys.specs -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group -Wl,-z,max-page-size=8 -Wl,--print-memory-usage
-  LINK_LIBRARIES = lib/Flash_Operations-DD/libflash-ops.a  lib/SysTick_Delay-DD/libsystick-tim-del.a  lib/USART2_SP-DD/libserial-pc.a
+  LINK_LIBRARIES = lib/Flash_Operations-DD/libflash-ops.a  lib/SysTick_Operations-DD/libsystick-ops.a  lib/USART2_SP-DD/libserial-pc-ops.a  lib/CRC_Operations-DD/libcrc-ops.a
   OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
@@ -204,64 +204,64 @@ build lib/Flash_Operations-DD/rebuild_cache: phony lib/Flash_Operations-DD/CMake
 # =============================================================================
 
 # =============================================================================
-# Object build statements for STATIC_LIBRARY target systick-tim-del
+# Object build statements for STATIC_LIBRARY target systick-ops
 
 
 #############################################
-# Order-only phony target for systick-tim-del
+# Order-only phony target for systick-ops
 
-build cmake_object_order_depends_target_systick-tim-del: phony || .
+build cmake_object_order_depends_target_systick-ops: phony || .
 
-build lib/SysTick_Delay-DD/CMakeFiles/systick-tim-del.dir/timer-del.c.obj: C_COMPILER__systick-tim-del_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/timer-del.c || cmake_object_order_depends_target_systick-tim-del
+build lib/SysTick_Operations-DD/CMakeFiles/systick-ops.dir/systick-ops.c.obj: C_COMPILER__systick-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD/systick-ops.c || cmake_object_order_depends_target_systick-ops
   CONFIG = Debug
-  DEP_FILE = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir\timer-del.c.obj.d
+  DEP_FILE = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir\systick-ops.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD
-  OBJECT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
-  OBJECT_FILE_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
-  TARGET_SUPPORT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD
+  OBJECT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
+  OBJECT_FILE_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
+  TARGET_SUPPORT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
 
 
 # =============================================================================
-# Link build statements for STATIC_LIBRARY target systick-tim-del
+# Link build statements for STATIC_LIBRARY target systick-ops
 
 
 #############################################
-# Link the static library lib\SysTick_Delay-DD\libsystick-tim-del.a
+# Link the static library lib\SysTick_Operations-DD\libsystick-ops.a
 
-build lib/SysTick_Delay-DD/libsystick-tim-del.a: C_STATIC_LIBRARY_LINKER__systick-tim-del_Debug lib/SysTick_Delay-DD/CMakeFiles/systick-tim-del.dir/timer-del.c.obj
+build lib/SysTick_Operations-DD/libsystick-ops.a: C_STATIC_LIBRARY_LINKER__systick-ops_Debug lib/SysTick_Operations-DD/CMakeFiles/systick-ops.dir/systick-ops.c.obj
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  OBJECT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  OBJECT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_FILE = lib\SysTick_Delay-DD\libsystick-tim-del.a
-  TARGET_PDB = systick-tim-del.a.dbg
-  TARGET_SUPPORT_DIR = lib\SysTick_Delay-DD\CMakeFiles\systick-tim-del.dir
+  TARGET_FILE = lib\SysTick_Operations-DD\libsystick-ops.a
+  TARGET_PDB = systick-ops.a.dbg
+  TARGET_SUPPORT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
 
 
 #############################################
 # Utility command for edit_cache
 
-build lib/SysTick_Delay-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Delay-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+build lib/SysTick_Operations-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
 
-build lib/SysTick_Delay-DD/edit_cache: phony lib/SysTick_Delay-DD/CMakeFiles/edit_cache.util
+build lib/SysTick_Operations-DD/edit_cache: phony lib/SysTick_Operations-DD/CMakeFiles/edit_cache.util
 
 
 #############################################
 # Utility command for rebuild_cache
 
-build lib/SysTick_Delay-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Delay-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+build lib/SysTick_Operations-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\SysTick_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
 
-build lib/SysTick_Delay-DD/rebuild_cache: phony lib/SysTick_Delay-DD/CMakeFiles/rebuild_cache.util
+build lib/SysTick_Operations-DD/rebuild_cache: phony lib/SysTick_Operations-DD/CMakeFiles/rebuild_cache.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
@@ -269,40 +269,40 @@ build lib/SysTick_Delay-DD/rebuild_cache: phony lib/SysTick_Delay-DD/CMakeFiles/
 # =============================================================================
 
 # =============================================================================
-# Object build statements for STATIC_LIBRARY target serial-pc
+# Object build statements for STATIC_LIBRARY target serial-pc-ops
 
 
 #############################################
-# Order-only phony target for serial-pc
+# Order-only phony target for serial-pc-ops
 
-build cmake_object_order_depends_target_serial-pc: phony || .
+build cmake_object_order_depends_target_serial-pc-ops: phony || .
 
-build lib/USART2_SP-DD/CMakeFiles/serial-pc.dir/serial-PC.c.obj: C_COMPILER__serial-pc_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/serial-PC.c || cmake_object_order_depends_target_serial-pc
+build lib/USART2_SP-DD/CMakeFiles/serial-pc-ops.dir/serial-PC.c.obj: C_COMPILER__serial-pc-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/serial-PC.c || cmake_object_order_depends_target_serial-pc-ops
   CONFIG = Debug
-  DEP_FILE = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir\serial-PC.c.obj.d
+  DEP_FILE = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir\serial-PC.c.obj.d
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
   INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
-  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
-  OBJECT_FILE_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
-  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
+  OBJECT_FILE_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
+  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
 
 
 # =============================================================================
-# Link build statements for STATIC_LIBRARY target serial-pc
+# Link build statements for STATIC_LIBRARY target serial-pc-ops
 
 
 #############################################
-# Link the static library lib\USART2_SP-DD\libserial-pc.a
+# Link the static library lib\USART2_SP-DD\libserial-pc-ops.a
 
-build lib/USART2_SP-DD/libserial-pc.a: C_STATIC_LIBRARY_LINKER__serial-pc_Debug lib/USART2_SP-DD/CMakeFiles/serial-pc.dir/serial-PC.c.obj
+build lib/USART2_SP-DD/libserial-pc-ops.a: C_STATIC_LIBRARY_LINKER__serial-pc-ops_Debug lib/USART2_SP-DD/CMakeFiles/serial-pc-ops.dir/serial-PC.c.obj
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_FILE = lib\USART2_SP-DD\libserial-pc.a
-  TARGET_PDB = serial-pc.a.dbg
-  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc.dir
+  TARGET_FILE = lib\USART2_SP-DD\libserial-pc-ops.a
+  TARGET_PDB = serial-pc-ops.a.dbg
+  TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
 
 
 #############################################
@@ -329,21 +329,90 @@ build lib/USART2_SP-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 build lib/USART2_SP-DD/rebuild_cache: phony lib/USART2_SP-DD/CMakeFiles/rebuild_cache.util
 
 # =============================================================================
+# Write statements declared in CMakeLists.txt:
+# D:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target crc-ops
+
+
+#############################################
+# Order-only phony target for crc-ops
+
+build cmake_object_order_depends_target_crc-ops: phony || .
+
+build lib/CRC_Operations-DD/CMakeFiles/crc-ops.dir/crc-ops.c.obj: C_COMPILER__crc-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD/crc-ops.c || cmake_object_order_depends_target_crc-ops
+  CONFIG = Debug
+  DEP_FILE = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir\crc-ops.c.obj.d
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
+  OBJECT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
+  OBJECT_FILE_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
+  TARGET_SUPPORT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target crc-ops
+
+
+#############################################
+# Link the static library lib\CRC_Operations-DD\libcrc-ops.a
+
+build lib/CRC_Operations-DD/libcrc-ops.a: C_STATIC_LIBRARY_LINKER__crc-ops_Debug lib/CRC_Operations-DD/CMakeFiles/crc-ops.dir/crc-ops.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
+  OBJECT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = lib\CRC_Operations-DD\libcrc-ops.a
+  TARGET_PDB = crc-ops.a.dbg
+  TARGET_SUPPORT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build lib/CRC_Operations-DD/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\CRC_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake-gui.exe -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build lib/CRC_Operations-DD/edit_cache: phony lib/CRC_Operations-DD/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build lib/CRC_Operations-DD/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\_Programming\Firmware\Project-MorningStar\build\Debug\lib\CRC_Operations-DD && C:\Users\jayan\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.exe --regenerate-during-build -SD:\_Programming\Firmware\Project-MorningStar -BD:\_Programming\Firmware\Project-MorningStar\build\Debug"
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build lib/CRC_Operations-DD/rebuild_cache: phony lib/CRC_Operations-DD/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
 # Target aliases.
 
 build Project-MorningStar: phony Project-MorningStar.elf
 
+build crc-ops: phony lib/CRC_Operations-DD/libcrc-ops.a
+
 build flash-ops: phony lib/Flash_Operations-DD/libflash-ops.a
+
+build libcrc-ops.a: phony lib/CRC_Operations-DD/libcrc-ops.a
 
 build libflash-ops.a: phony lib/Flash_Operations-DD/libflash-ops.a
 
-build libserial-pc.a: phony lib/USART2_SP-DD/libserial-pc.a
+build libserial-pc-ops.a: phony lib/USART2_SP-DD/libserial-pc-ops.a
 
-build libsystick-tim-del.a: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
+build libsystick-ops.a: phony lib/SysTick_Operations-DD/libsystick-ops.a
 
-build serial-pc: phony lib/USART2_SP-DD/libserial-pc.a
+build serial-pc-ops: phony lib/USART2_SP-DD/libserial-pc-ops.a
 
-build systick-tim-del: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
+build systick-ops: phony lib/SysTick_Operations-DD/libsystick-ops.a
 
 # =============================================================================
 # Folder targets.
@@ -353,7 +422,14 @@ build systick-tim-del: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
 #############################################
 # Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug
 
-build all: phony Project-MorningStar.elf lib/Flash_Operations-DD/all lib/SysTick_Delay-DD/all lib/USART2_SP-DD/all
+build all: phony Project-MorningStar.elf lib/Flash_Operations-DD/all lib/SysTick_Operations-DD/all lib/USART2_SP-DD/all lib/CRC_Operations-DD/all
+
+# =============================================================================
+
+#############################################
+# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/CRC_Operations-DD
+
+build lib/CRC_Operations-DD/all: phony lib/CRC_Operations-DD/libcrc-ops.a
 
 # =============================================================================
 
@@ -365,16 +441,16 @@ build lib/Flash_Operations-DD/all: phony lib/Flash_Operations-DD/libflash-ops.a
 # =============================================================================
 
 #############################################
-# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD
+# Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Operations-DD
 
-build lib/SysTick_Delay-DD/all: phony lib/SysTick_Delay-DD/libsystick-tim-del.a
+build lib/SysTick_Operations-DD/all: phony lib/SysTick_Operations-DD/libsystick-ops.a
 
 # =============================================================================
 
 #############################################
 # Folder: D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD
 
-build lib/USART2_SP-DD/all: phony lib/USART2_SP-DD/libserial-pc.a
+build lib/USART2_SP-DD/all: phony lib/USART2_SP-DD/libserial-pc-ops.a
 
 # =============================================================================
 # Built-in targets
@@ -383,14 +459,14 @@ build lib/USART2_SP-DD/all: phony lib/USART2_SP-DD/libserial-pc.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja D$:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Delay-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/cmake_install.cmake: RERUN_CMAKE | C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld
+build build.ninja D$:/_Programming/Firmware/Project-MorningStar/build/Debug/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Operations-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/cmake_install.cmake D$:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/CRC_Operations-DD/cmake_install.cmake: RERUN_CMAKE | C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld: phony
+build C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeASMInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCXXInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-ASM.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU-CXX.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeASMLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Users/jayan/AppData/Local/stm32cube/bundles/cmake/4.4.3+st.1/share/cmake-4.4/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/4.4.3/CMakeASMCompiler.cmake CMakeFiles/4.4.3/CMakeCCompiler.cmake CMakeFiles/4.4.3/CMakeCXXCompiler.cmake CMakeFiles/4.4.3/CMakeSystem.cmake D$:/_Programming/Firmware/Project-MorningStar/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/cmake/components.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/files.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/flags.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/gcc-arm-none-eabi.cmake D$:/_Programming/Firmware/Project-MorningStar/cmake/target.cmake D$:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/CMakeLists.txt D$:/_Programming/Firmware/Project-MorningStar/stm32f401xe_flash.ld: phony
 
 
 #############################################

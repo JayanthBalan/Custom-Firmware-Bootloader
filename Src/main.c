@@ -17,14 +17,71 @@
  */
 
 #include "stm32f4xx.h"
-#include <stdint.h>
+#include "bootloader.h"
 
 int main(void) {
-    
+    uart2_init(UART_BAUDRATE);
+    systick_init(SYSTICK_UNIT_TIME);
 
-	while(1) {
-
+    uint8_t startup_mode = 0U;
+    uint16_t startTime = systick_gettime();
+    while((systick_gettime() - startTime) < FIRMWARE_FLASH_IDLE_TIME) {
+        if(uart2_get_8b_nonblock() == FIRMWARE_READY) {
+            startup_mode = 1U;
+            break;
+        }
     }
 
+    if(startup_mode == 1U) {
+        firmware_flashing();
+    }
+
+    uart2_deinit();
+    systick_deinit();
+
+    start_app();
+
     return 0;
+}
+
+void firmware_flashing(void) {
+    uint16_t flash_wr_addr = APP_WR_START;
+    int8_t packet_command = NOVALUE;
+    uint8_t operation_status = 0U;
+
+    flash_init();
+    flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7);
+
+    do {
+        firmware_packet_t packet = {0};
+        if(operation_status == 0U) {
+            uart2_put_8b(UART2_ACK);
+        }
+        else {
+            uart2_put_8b(UART2_NACK);
+            operation_status = 0U;
+        }        
+
+        uint32_t serial_read = uart2_read((void*)&packet, UART_PACKET_SIZE);
+        if((serial_read != UART_PACKET_SIZE) || ((packet.chunk_size != FIRMWARE_CHUNK_SIZE_MAX) && (packet.command != LAST_CHUNK))) {
+            operation_status = 1U;
+            continue;
+        }
+        if(crc_check(packet.crc32, packet.chunk) != 0U) {
+            operation_status = 1U;
+            continue;
+        }
+        uint32_t flash_write = flash_write(flash_wr_addr, &packet, packet.chunk_size);
+        if(flash_write != packet.chunk_size) {
+            uart2_put_8b(UART2_RESET);
+            NVIC_SystemReset();
+        }
+
+        flash_wr_addr += flash_write;
+        packet_command = packet.command;
+    } while(packet_command != LAST_CHUNK);
+
+    flash_deinit();
+
+    return;
 }

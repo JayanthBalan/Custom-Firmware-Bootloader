@@ -2,6 +2,7 @@
 #ifndef SERIAL_PC_H
 #define SERIAL_PC_H
 
+#include <stdint.h>
 #include "stm32f4xx.h"
 
 #define SYS_CLK 16000000UL
@@ -15,6 +16,7 @@
 #define MASK_USART2_CR1_TE (1U << 3)
 #define MASK_USART2_SR_RXNE (1U << 5)
 #define MASK_USART2_SR_TXE (1U << 7)
+#define DEFAULT_UART_BAUDRATE 9600U
 
 void uart2_sm_init(uint32_t baudrate);
 void uart2_sm_deinit(void);

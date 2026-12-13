@@ -11,7 +11,8 @@
 					[
 						1,
 						2,
-						3
+						3,
+						4
 					],
 					"jsonFile" : "directory-.-Debug-b5805d5c08fd3d92def4.json",
 					"minimumCMakeVersion" : 
@@ -37,22 +38,22 @@
 					"source" : "lib/Flash_Operations-DD",
 					"targetIndexes" : 
 					[
-						1
+						2
 					]
 				},
 				{
-					"build" : "lib/SysTick_Delay-DD",
-					"jsonFile" : "directory-lib.SysTick_Delay-DD-Debug-eb2c49a138dafb946239.json",
+					"build" : "lib/SysTick_Operations-DD",
+					"jsonFile" : "directory-lib.SysTick_Operations-DD-Debug-16fc4a83e1e013ea4b47.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.20"
 					},
 					"parentIndex" : 0,
 					"projectIndex" : 0,
-					"source" : "lib/SysTick_Delay-DD",
+					"source" : "lib/SysTick_Operations-DD",
 					"targetIndexes" : 
 					[
-						3
+						4
 					]
 				},
 				{
@@ -67,7 +68,22 @@
 					"source" : "lib/USART2_SP-DD",
 					"targetIndexes" : 
 					[
-						2
+						3
+					]
+				},
+				{
+					"build" : "lib/CRC_Operations-DD",
+					"jsonFile" : "directory-lib.CRC_Operations-DD-Debug-20dd07a4a50cef229f18.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "lib/CRC_Operations-DD",
+					"targetIndexes" : 
+					[
+						1
 					]
 				}
 			],
@@ -80,7 +96,8 @@
 						0,
 						1,
 						2,
-						3
+						3,
+						4
 					],
 					"name" : "Project-MorningStar",
 					"targetIndexes" : 
@@ -88,7 +105,8 @@
 						0,
 						1,
 						2,
-						3
+						3,
+						4
 					]
 				}
 			],
@@ -97,8 +115,15 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "Project-MorningStar::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Project-MorningStar-Debug-73f8a20fa724d08f8d28.json",
+					"jsonFile" : "target-Project-MorningStar-Debug-a13f0a8cbe845175d360.json",
 					"name" : "Project-MorningStar",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "crc-ops::@e342ede61c17ff232b65",
+					"jsonFile" : "target-crc-ops-Debug-ab5b077dc66424cea500.json",
+					"name" : "crc-ops",
 					"projectIndex" : 0
 				},
 				{
@@ -110,16 +135,16 @@
 				},
 				{
 					"directoryIndex" : 3,
-					"id" : "serial-pc::@32e2caaa8d7b18011128",
-					"jsonFile" : "target-serial-pc-Debug-3ddd904be465487ea7d1.json",
-					"name" : "serial-pc",
+					"id" : "serial-pc-ops::@32e2caaa8d7b18011128",
+					"jsonFile" : "target-serial-pc-ops-Debug-5b9070b1cbaaec34273a.json",
+					"name" : "serial-pc-ops",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 2,
-					"id" : "systick-tim-del::@2ce09588b135b4c4e275",
-					"jsonFile" : "target-systick-tim-del-Debug-38d03a995c67580e6816.json",
-					"name" : "systick-tim-del",
+					"id" : "systick-ops::@70b082fd0c4bd0fd5525",
+					"jsonFile" : "target-systick-ops-Debug-fdc087ac1e478189bf11.json",
+					"name" : "systick-ops",
 					"projectIndex" : 0
 				}
 			]

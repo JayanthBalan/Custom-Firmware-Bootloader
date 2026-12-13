@@ -13,7 +13,7 @@
 	"installers" : [],
 	"paths" : 
 	{
-		"build" : "lib/SysTick_Delay-DD",
-		"source" : "lib/SysTick_Delay-DD"
+		"build" : "lib/SysTick_Operations-DD",
+		"source" : "lib/SysTick_Operations-DD"
 	}
 }

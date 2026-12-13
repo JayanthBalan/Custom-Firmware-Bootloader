@@ -3,7 +3,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "lib/USART2_SP-DD/libserial-pc.a"
+			"path" : "lib/SysTick_Operations-DD/libsystick-ops.a"
 		}
 	],
 	"backtrace" : 1,
@@ -16,7 +16,7 @@
 		],
 		"files" : 
 		[
-			"lib/USART2_SP-DD/CMakeLists.txt"
+			"lib/SysTick_Operations-DD/CMakeLists.txt"
 		],
 		"nodes" : 
 		[
@@ -55,7 +55,7 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD"
 				}
 			],
 			"language" : "C",
@@ -65,13 +65,13 @@
 			]
 		}
 	],
-	"id" : "serial-pc::@32e2caaa8d7b18011128",
-	"name" : "serial-pc",
-	"nameOnDisk" : "libserial-pc.a",
+	"id" : "systick-ops::@70b082fd0c4bd0fd5525",
+	"name" : "systick-ops",
+	"nameOnDisk" : "libsystick-ops.a",
 	"paths" : 
 	{
-		"build" : "lib/USART2_SP-DD",
-		"source" : "lib/USART2_SP-DD"
+		"build" : "lib/SysTick_Operations-DD",
+		"source" : "lib/SysTick_Operations-DD"
 	},
 	"sourceGroups" : 
 	[
@@ -92,7 +92,7 @@
 				1
 			],
 			"compileGroupIndex" : 0,
-			"path" : "lib/USART2_SP-DD/serial-PC.c",
+			"path" : "lib/SysTick_Operations-DD/systick-ops.c",
 			"sourceGroupIndex" : 0
 		}
 	],

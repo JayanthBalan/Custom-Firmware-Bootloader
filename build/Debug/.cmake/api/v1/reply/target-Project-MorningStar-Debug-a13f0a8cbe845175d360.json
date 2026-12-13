@@ -55,7 +55,7 @@
 			{
 				"command" : 3,
 				"file" : 0,
-				"line" : 66,
+				"line" : 67,
 				"parent" : 0
 			},
 			{
@@ -107,11 +107,15 @@
 		},
 		{
 			"backtrace" : 5,
-			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+			"id" : "systick-ops::@70b082fd0c4bd0fd5525"
 		},
 		{
 			"backtrace" : 5,
-			"id" : "serial-pc::@32e2caaa8d7b18011128"
+			"id" : "serial-pc-ops::@32e2caaa8d7b18011128"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "crc-ops::@e342ede61c17ff232b65"
 		}
 	],
 	"compileGroups" : 
@@ -202,11 +206,15 @@
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD"
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD"
 				},
 				{
 					"backtrace" : 5,
 					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD"
 				}
 			],
 			"language" : "C",
@@ -316,11 +324,15 @@
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD"
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD"
 				},
 				{
 					"backtrace" : 5,
 					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD"
 				}
 			],
 			"language" : "ASM",
@@ -338,11 +350,15 @@
 		},
 		{
 			"backtrace" : 5,
-			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+			"id" : "systick-ops::@70b082fd0c4bd0fd5525"
 		},
 		{
 			"backtrace" : 5,
-			"id" : "serial-pc::@32e2caaa8d7b18011128"
+			"id" : "serial-pc-ops::@32e2caaa8d7b18011128"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "crc-ops::@e342ede61c17ff232b65"
 		}
 	],
 	"id" : "Project-MorningStar::@6890427a1f51a3e7e1df",
@@ -451,12 +467,17 @@
 			},
 			{
 				"backtrace" : 5,
-				"fragment" : "lib\\SysTick_Delay-DD\\libsystick-tim-del.a",
+				"fragment" : "lib\\SysTick_Operations-DD\\libsystick-ops.a",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 5,
-				"fragment" : "lib\\USART2_SP-DD\\libserial-pc.a",
+				"fragment" : "lib\\USART2_SP-DD\\libserial-pc-ops.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "lib\\CRC_Operations-DD\\libcrc-ops.a",
 				"role" : "libraries"
 			}
 		],
@@ -470,11 +491,15 @@
 		},
 		{
 			"backtrace" : 5,
-			"id" : "systick-tim-del::@2ce09588b135b4c4e275"
+			"id" : "systick-ops::@70b082fd0c4bd0fd5525"
 		},
 		{
 			"backtrace" : 5,
-			"id" : "serial-pc::@32e2caaa8d7b18011128"
+			"id" : "serial-pc-ops::@32e2caaa8d7b18011128"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "crc-ops::@e342ede61c17ff232b65"
 		}
 	],
 	"name" : "Project-MorningStar",

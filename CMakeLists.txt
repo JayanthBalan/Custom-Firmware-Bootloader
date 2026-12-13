@@ -39,8 +39,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 )
 
 add_subdirectory(lib/Flash_Operations-DD)
-add_subdirectory(lib/SysTick_Delay-DD)
+add_subdirectory(lib/SysTick_Operations-DD)
 add_subdirectory(lib/USART2_SP-DD)
+add_subdirectory(lib/CRC_Operations-DD)
 
 # Compiler options
 target_compile_options(${PROJECT_NAME} PRIVATE
@@ -66,6 +67,7 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME} PRIVATE
   # Add additional linker libraries here
   flash-ops 
-  systick-tim-del 
-  serial-pc
+  systick-ops
+  serial-pc-ops
+  crc-ops
 )

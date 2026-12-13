@@ -1,5 +1,5 @@
 
-#include "timer-del.h"
+#include "systick-ops.h"
 
 static volatile uint32_t systick_counter;
 
@@ -11,7 +11,7 @@ void SystickIntHandler(void) {
 
 void systick_blocking_delay(uint32_t delay, uint32_t repeats) {
     SysTick->CTRL = 0U;
-    SysTick->LOAD = (uint32_t)((delay*CYCLES_PER_MS) + 1U);
+    SysTick->LOAD = (uint32_t)((delay*CYCLES_PER_US) + 1U);
     SysTick->VAL = 0U;
 
     systick_counter = 0U;

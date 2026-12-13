@@ -3,7 +3,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "lib/SysTick_Delay-DD/libsystick-tim-del.a"
+			"path" : "lib/USART2_SP-DD/libserial-pc-ops.a"
 		}
 	],
 	"backtrace" : 1,
@@ -16,7 +16,7 @@
 		],
 		"files" : 
 		[
-			"lib/SysTick_Delay-DD/CMakeLists.txt"
+			"lib/USART2_SP-DD/CMakeLists.txt"
 		],
 		"nodes" : 
 		[
@@ -55,7 +55,7 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Delay-DD"
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD"
 				}
 			],
 			"language" : "C",
@@ -65,13 +65,13 @@
 			]
 		}
 	],
-	"id" : "systick-tim-del::@2ce09588b135b4c4e275",
-	"name" : "systick-tim-del",
-	"nameOnDisk" : "libsystick-tim-del.a",
+	"id" : "serial-pc-ops::@32e2caaa8d7b18011128",
+	"name" : "serial-pc-ops",
+	"nameOnDisk" : "libserial-pc-ops.a",
 	"paths" : 
 	{
-		"build" : "lib/SysTick_Delay-DD",
-		"source" : "lib/SysTick_Delay-DD"
+		"build" : "lib/USART2_SP-DD",
+		"source" : "lib/USART2_SP-DD"
 	},
 	"sourceGroups" : 
 	[
@@ -92,7 +92,7 @@
 				1
 			],
 			"compileGroupIndex" : 0,
-			"path" : "lib/SysTick_Delay-DD/timer-del.c",
+			"path" : "lib/USART2_SP-DD/serial-PC.c",
 			"sourceGroupIndex" : 0
 		}
 	],

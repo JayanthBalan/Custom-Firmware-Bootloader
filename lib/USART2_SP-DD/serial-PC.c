@@ -1,4 +1,6 @@
 
+#include "serial-PC.h"
+
 void uart2_sm_read(void *data, uint32_t len) {
     uint8_t *mod_data = (uint8_t*)data;
     for(uint32_t idx = 0U; idx < len; idx++) {

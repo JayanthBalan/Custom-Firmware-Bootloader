@@ -172,10 +172,13 @@
 			"path" : "lib/Flash_Operations-DD/CMakeLists.txt"
 		},
 		{
-			"path" : "lib/SysTick_Delay-DD/CMakeLists.txt"
+			"path" : "lib/SysTick_Operations-DD/CMakeLists.txt"
 		},
 		{
 			"path" : "lib/USART2_SP-DD/CMakeLists.txt"
+		},
+		{
+			"path" : "lib/CRC_Operations-DD/CMakeLists.txt"
 		}
 	],
 	"kind" : "cmakeFiles",
