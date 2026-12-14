@@ -18,12 +18,12 @@
 #define MASK_USART2_SR_TXE (1U << 7)
 #define DEFAULT_UART_BAUDRATE 9600U
 
-void uart2_sm_init(uint32_t baudrate);
-void uart2_sm_deinit(void);
-uint8_t uart2_sm_get_8b(void);
-void uart2_sm_put_8b(uint8_t byte);
-void uart2_sm_read(void *data, uint32_t len);
-void uart2_sm_write(const void *data, uint32_t len);
-static inline uint16_t uart2_sm_baudrate(uint32_t clk, uint32_t baud);
+void uart2_init(uint32_t baudrate);
+void uart2_deinit(void);
+uint8_t uart2_get_8b(void);
+uint8_t uart2_get_8b_nonblock(uint8_t *status);
+void uart2_put_8b(uint8_t byte);
+uint32_t uart2_read(void *data, uint32_t len);
+uint32_t uart2_write(const void *data, uint32_t len);
 
 #endif

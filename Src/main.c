@@ -18,39 +18,88 @@
 
 #include "stm32f4xx.h"
 #include "bootloader.h"
+#include <stdint.h>
+#include <string.h>
+
+static inline uint8_t bootloader_validate_application(void);
 
 int main(void) {
     uart2_init(UART_BAUDRATE);
     systick_init(SYSTICK_UNIT_TIME);
 
     uint8_t startup_mode = 0U;
-    uint16_t startTime = systick_gettime();
+    uint32_t startTime = systick_gettime();
     while((systick_gettime() - startTime) < FIRMWARE_FLASH_IDLE_TIME) {
-        if(uart2_get_8b_nonblock() == FIRMWARE_READY) {
+        uint8_t recv = 0U;
+        uint8_t byte = uart2_get_8b_nonblock(&recv);
+        if((recv == 1U) && (byte == FIRMWARE_READY)) {
             startup_mode = 1U;
             break;
         }
     }
 
+    int8_t firm_out = -1;
     if(startup_mode == 1U) {
-        firmware_flashing();
+        firm_out = firmware_flashing();
+    }
+    if(bootloader_validate_application() != 0U) {
+        if(firm_out == -1) {
+            while(1);
+        }
+        firm_out = 3;
+    }
+    if(firm_out > 0) {
+        NVIC_SystemReset();
     }
 
     uart2_deinit();
     systick_deinit();
+    disable_interrupts();
 
     start_app();
+
+    while(1);
 
     return 0;
 }
 
-void firmware_flashing(void) {
-    uint16_t flash_wr_addr = APP_WR_START;
+static inline uint8_t bootloader_validate_application(void) {
+    uint32_t firm_marker = FIRMWARE_INVALID_DEFAULT_MARKER;
+    while(flash_read(FLASH_SECTOR_7_END_ADDR, (void*)&firm_marker, sizeof(uint32_t)) != sizeof(uint32_t));
+    if(firm_marker == FIRMWARE_VALID_MARKER) {
+        return 0U;
+    }
+    return 1U;
+}
+
+void start_app(void) {
+    uint32_t app_msp = *(volatile uint32_t*)APP_WR_START;
+
+    uint32_t reset_entry = *(volatile uint32_t*)(APP_WR_START + 4U);
+
+    if ((app_msp < SRAM_START) || (app_msp > SRAM_END_EXCLUSIVE) || ((app_msp & 0x7U) != 0U)) {
+        return;
+    }
+
+    if (((reset_entry & 1U) == 0U) || ((reset_entry & ~1U) < APP_WR_START) || ((reset_entry & ~1U) > FLASH_SECTOR_7_END_ADDR)) {
+        return;
+    }
+
+    SCB->VTOR = APP_WR_START;
+    __DSB();
+    __ISB();
+
+    bootloader_branch(app_msp, reset_entry);
+}
+
+int8_t firmware_flashing(void) {
+    uint32_t flash_wr_addr = APP_WR_START;
     int8_t packet_command = NOVALUE;
     uint8_t operation_status = 0U;
+    uint16_t packet_idx = 0U;
 
     flash_init();
-    flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7);
+    while(flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7) != 0U);
 
     do {
         firmware_packet_t packet = {0};
@@ -62,26 +111,41 @@ void firmware_flashing(void) {
             operation_status = 0U;
         }        
 
-        uint32_t serial_read = uart2_read((void*)&packet, UART_PACKET_SIZE);
-        if((serial_read != UART_PACKET_SIZE) || ((packet.chunk_size != FIRMWARE_CHUNK_SIZE_MAX) && (packet.command != LAST_CHUNK))) {
+        uint32_t serial_read = uart2_read((void*)&packet, (uint32_t)UART_PACKET_SIZE);
+        if((serial_read != UART_PACKET_SIZE) || (packet.chunk_size == 0U) ||
+         (packet.chunk_size > FIRMWARE_CHUNK_SIZE_MAX) ||
+          ((packet.chunk_size != FIRMWARE_CHUNK_SIZE_MAX) && (packet.command != LAST_CHUNK))) {
             operation_status = 1U;
+            continue;
+        }
+        if((flash_wr_addr >= FLASH_SECTOR_7_END_ADDR) || (flash_wr_addr >= (FLASH_SECTOR_7_END_ADDR - packet.chunk_size))) {
+            uart2_put_8b(UART2_FIRM_SIZE_OV);
+            flash_deinit();
+            return 2;
+        }
+        if(packet_idx >= packet.chunk_idx && !(packet.chunk_idx == 0U && packet_idx == 0U)) {
             continue;
         }
         if(crc_check(packet.crc32, packet.chunk) != 0U) {
             operation_status = 1U;
             continue;
         }
-        uint32_t flash_write = flash_write(flash_wr_addr, &packet, packet.chunk_size);
-        if(flash_write != packet.chunk_size) {
+        uint32_t flash_writex = flash_write(flash_wr_addr, (const void*)packet.chunk, (size_t)packet.chunk_size);
+        if((flash_writex != packet.chunk_size) || (memcmp((const void*)flash_wr_addr, (const void*)packet.chunk, (size_t)packet.chunk_size) != 0)) {
             uart2_put_8b(UART2_RESET);
-            NVIC_SystemReset();
+            flash_deinit();
+            return 1;
         }
 
-        flash_wr_addr += flash_write;
+        flash_wr_addr += flash_writex;
         packet_command = packet.command;
+        packet_idx = packet.chunk_idx;
     } while(packet_command != LAST_CHUNK);
+
+    uint32_t valid_marker = FIRMWARE_VALID_MARKER;
+    flash_write(FLASH_SECTOR_7_END_ADDR, (const void*)&valid_marker, sizeof(uint32_t));
 
     flash_deinit();
 
-    return;
+    return 0;
 }
