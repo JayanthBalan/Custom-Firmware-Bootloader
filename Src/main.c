@@ -54,6 +54,7 @@ int main(void) {
 
     uart2_deinit();
     systick_deinit();
+    disable_gpio();
     disable_interrupts();
 
     start_app();
