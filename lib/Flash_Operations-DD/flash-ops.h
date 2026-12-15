@@ -31,4 +31,10 @@
 #define FLASH_SECTOR_OPT_6 0x40U
 #define FLASH_SECTOR_OPT_7 0x80U
 
+void flash_init(void);
+uint32_t flash_read(uint32_t addr, void *buffer, uin32_t len);
+uint32_t flash_write(uint32_t addr, const void *buffer, uint32_t len);
+uint8_t flash_erase_sectors(uint8_t sectors);
+void flash_deinit(void);
+
 #endif
