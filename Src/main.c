@@ -22,6 +22,8 @@
 #include <string.h>
 
 static inline uint8_t bootloader_validate_application(void);
+static inline void disable_interrupts(void);
+static inline void disable_gpio(void);
 
 int main(void) {
     uart2_init(UART_BAUDRATE);
@@ -54,14 +56,36 @@ int main(void) {
 
     uart2_deinit();
     systick_deinit();
-    disable_gpio();
     disable_interrupts();
+    disable_gpio();
 
     start_app();
 
     while(1);
 
     return 0;
+}
+
+static inline void disable_gpio(void) {
+    RCC->AHB1RSTR |= 0x0000009FUL;
+    RCC->AHB1RSTR &= ~(0x0000009FUL);
+    RCC->AHB1ENR &= ~(0x0000009FUL);
+
+    return;
+}
+
+static inline void disable_interrupts(void) {
+    __disable_irq();
+
+    for(uint32_t idx = 0U; idx < 3U; idx++) {
+        NVIC->ICER[idx] = 0xFFFFFFFFU;
+        NVIC->ICPR[idx] = 0xFFFFFFFFU;
+    }
+
+    SCB->ICSR |= SCB_ICSR_PENDSTCLR_Msk;
+    SCB->ICSR |= SCB_ICSR_PENDSVCLR_Msk;
+
+    return;
 }
 
 uint8_t crc_check(uint32_t crc_value, const uint8_t *array, uint16_t size) {
