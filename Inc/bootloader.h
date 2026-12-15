@@ -43,6 +43,7 @@ typedef struct _firmware_packet {
 int8_t firmware_flashing(void);
 void start_app(void);
 void disable_interrupts(void);
+uint8_t crc_check(uint32_t crc_value, const uint8_t *array, uint16_t size);
 
 void bootloader_branch(uint32_t app_msp, uint32_t reset_entry);
 

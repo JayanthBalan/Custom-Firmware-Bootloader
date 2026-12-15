@@ -64,6 +64,33 @@ int main(void) {
     return 0;
 }
 
+uint8_t crc_check(uint32_t crc_value, const uint8_t *array, uint16_t size) {
+    crc_reg_empty();
+    uint16_t idx;
+    for(idx = 0U; (idx + 3U) < size; idx += 4U) {
+        uint32_t concat_value = (uint32_t)(((uint32_t)array[idx] << 24U) | ((uint32_t)array[idx + 1U] << 16U) | ((uint32_t)array[idx + 2U] << 8U) | ((uint32_t)array[idx + 3U]));
+        crc_reg_put(concat_value);
+    }
+    if(idx < size) {
+        uint32_t concat_value = 0UL;
+        for(int8_t iter = 24; idx < size; iter -= 8, idx++) {
+            concat_value |= (uint32_t)((uint32_t)array[idx] << (uint8_t)iter);
+        }
+        crc_reg_put(concat_value);
+    }
+    uint32_t value = crc_reg_get();
+
+    uint8_t ret;
+    if(value == crc_value) {
+        ret = 0U;
+    }
+    else {
+        ret = 1U;
+    }
+
+    return ret;
+}
+
 static inline uint8_t bootloader_validate_application(void) {
     uint32_t firm_marker = FIRMWARE_INVALID_DEFAULT_MARKER;
     while(flash_read(FLASH_SECTOR_7_END_ADDR, (void*)&firm_marker, sizeof(uint32_t)) != sizeof(uint32_t));
@@ -101,6 +128,8 @@ int8_t firmware_flashing(void) {
 
     flash_init();
     while(flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7) != 0U);
+    
+    crc_init();
 
     do {
         firmware_packet_t packet = {0};
@@ -122,12 +151,13 @@ int8_t firmware_flashing(void) {
         if((flash_wr_addr >= FLASH_SECTOR_7_END_ADDR) || (flash_wr_addr >= (FLASH_SECTOR_7_END_ADDR - packet.chunk_size))) {
             uart2_put_8b(UART2_FIRM_SIZE_OV);
             flash_deinit();
+            crc_deinit();
             return 2;
         }
         if(packet_idx >= packet.chunk_idx && !(packet.chunk_idx == 0U && packet_idx == 0U)) {
             continue;
         }
-        if(crc_check(packet.crc32, packet.chunk) != 0U) {
+        if(crc_check(packet.crc32, packet.chunk, packet.chunk_size) != 0U) {
             operation_status = 1U;
             continue;
         }
@@ -135,6 +165,7 @@ int8_t firmware_flashing(void) {
         if((flash_writex != packet.chunk_size) || (memcmp((const void*)flash_wr_addr, (const void*)packet.chunk, (size_t)packet.chunk_size) != 0)) {
             uart2_put_8b(UART2_RESET);
             flash_deinit();
+            crc_deinit();
             return 1;
         }
 
@@ -147,6 +178,7 @@ int8_t firmware_flashing(void) {
     flash_write(FLASH_SECTOR_7_END_ADDR, (const void*)&valid_marker, sizeof(uint32_t));
 
     flash_deinit();
+    crc_deinit();
 
     return 0;
 }
