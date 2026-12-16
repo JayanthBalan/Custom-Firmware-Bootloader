@@ -159,7 +159,7 @@ int8_t firmware_flashing(void) {
         erase_stat = flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7);
     } while((retry < 3U) && (erase_stat != 0U));
     if(erase_stat != 0U) {
-        flash_init();
+        flash_deinit();
         return 4;
     }
     
@@ -207,6 +207,8 @@ int8_t firmware_flashing(void) {
         packet_command = packet.command;
         packet_idx = packet.chunk_idx;
     } while(packet_command != LAST_CHUNK);
+
+    uart2_put_8b(UART2_ACK);
 
     uint32_t valid_marker = FIRMWARE_VALID_MARKER;
     if(flash_write(FIRMWARE_MARKER_ADDR, (const void*)&valid_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t))) {
