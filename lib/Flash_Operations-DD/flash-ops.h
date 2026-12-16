@@ -21,6 +21,8 @@
 #define FLASH_SECTOR_6_END_ADDR 0x0805FFFFUL
 #define FLASH_SECTOR_7_START_ADDR 0x08060000UL
 #define FLASH_SECTOR_7_END_ADDR 0x0807FFFFUL
+#define FLASH_VALID_START_ADDR FLASH_SECTOR_0_START_ADDR
+#define FLASH_VALID_END_ADDR (FLASH_SECTOR_7_END_ADDR + 1UL)
 
 #define FLASH_SECTOR_OPT_0 0x01U
 #define FLASH_SECTOR_OPT_1 0x02U
@@ -31,8 +33,24 @@
 #define FLASH_SECTOR_OPT_6 0x40U
 #define FLASH_SECTOR_OPT_7 0x80U
 
+#define FLASH_KEYR_1 (0x45670123UL)
+#define FLASH_KEYR_2 (0xCDEF89ABUL)
+
+#define FLASH_CR_PG (1UL)
+#define FLASH_CR_SER (2UL)
+#define FLASH_CR_STRT (0x00010000UL)
+#define FLASH_CR_LOCK (0x80000000UL)
+
+#define FLASH_SR_BSY (0x00010000UL)
+#define FLASH_SR_RDERR (1UL << 8U)
+#define FLASH_SR_PGSERR (1UL << 7U)
+#define FLASH_SR_PGPERR (1UL << 6U)
+#define FLASH_SR_PGAERR (1UL << 5U)
+#define FLASH_SR_WRPERR (1UL << 4U)
+#define FLASH_ERROR_FLAGS (FLASH_SR_RDERR | FLASH_SR_PGSERR | FLASH_SR_PGPERR | FLASH_SR_PGAERR | FLASH_SR_WRPERR)
+
 void flash_init(void);
-uint32_t flash_read(uint32_t addr, void *buffer, uin32_t len);
+uint32_t flash_read(uint32_t addr, void *buffer, uint32_t len);
 uint32_t flash_write(uint32_t addr, const void *buffer, uint32_t len);
 uint8_t flash_erase_sectors(uint8_t sectors);
 void flash_deinit(void);

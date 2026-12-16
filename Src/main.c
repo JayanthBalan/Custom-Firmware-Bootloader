@@ -117,7 +117,9 @@ uint8_t crc_check(uint32_t crc_value, const uint8_t *array, uint16_t size) {
 
 static inline uint8_t bootloader_validate_application(void) {
     uint32_t firm_marker = FIRMWARE_INVALID_DEFAULT_MARKER;
-    while(flash_read(FLASH_SECTOR_7_END_ADDR, (void*)&firm_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t)));
+    if(flash_read(FIRMWARE_MARKER_ADDR, (void*)&firm_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t))) {
+        return 1U;
+    }
     if(firm_marker == FIRMWARE_VALID_MARKER) {
         return 0U;
     }
@@ -126,14 +128,13 @@ static inline uint8_t bootloader_validate_application(void) {
 
 void start_app(void) {
     uint32_t app_msp = *(volatile uint32_t*)APP_WR_START;
-
     uint32_t reset_entry = *(volatile uint32_t*)(APP_WR_START + 4U);
 
     if ((app_msp < SRAM_START) || (app_msp > SRAM_END_EXCLUSIVE) || ((app_msp & 0x7U) != 0U)) {
         return;
     }
 
-    if (((reset_entry & 1U) == 0U) || ((reset_entry & ~1U) < APP_WR_START) || ((reset_entry & ~1U) > FLASH_SECTOR_7_END_ADDR)) {
+    if (((reset_entry & 1U) == 0U) || ((reset_entry & ~1U) < APP_WR_START) || ((reset_entry & ~1U) >= FIRMWARE_MARKER_ADDR)) {
         return;
     }
 
@@ -172,7 +173,7 @@ int8_t firmware_flashing(void) {
             operation_status = 1U;
             continue;
         }
-        if((flash_wr_addr >= FLASH_SECTOR_7_END_ADDR) || (flash_wr_addr >= (FLASH_SECTOR_7_END_ADDR - packet.chunk_size))) {
+        if((flash_wr_addr >= FIRMWARE_MARKER_ADDR) || (flash_wr_addr >= (FIRMWARE_MARKER_ADDR - packet.chunk_size))) {
             uart2_put_8b(UART2_FIRM_SIZE_OV);
             flash_deinit();
             crc_deinit();
@@ -199,7 +200,7 @@ int8_t firmware_flashing(void) {
     } while(packet_command != LAST_CHUNK);
 
     uint32_t valid_marker = FIRMWARE_VALID_MARKER;
-    flash_write(FLASH_SECTOR_7_END_ADDR, (const void*)&valid_marker, ((uint32_t)sizeof(uint32_t)));
+    while(flash_write(FIRMWARE_MARKER_ADDR, (const void*)&valid_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t)));
 
     flash_deinit();
     crc_deinit();
