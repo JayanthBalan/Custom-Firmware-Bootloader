@@ -89,6 +89,16 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
   OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
   TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
 
+build CMakeFiles/Project-MorningStar.dir/Src/bootloader.c.obj: C_COMPILER__Project-MorningStar_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/Src/bootloader.c || cmake_object_order_depends_target_Project-MorningStar
+  CONFIG = Debug
+  DEFINES = -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX
+  DEP_FILE = CMakeFiles\Project-MorningStar.dir\Src\bootloader.c.obj.d
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
+  OBJECT_DIR = CMakeFiles\Project-MorningStar.dir
+  OBJECT_FILE_DIR = CMakeFiles\Project-MorningStar.dir\Src
+  TARGET_SUPPORT_DIR = CMakeFiles\Project-MorningStar.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target Project-MorningStar
@@ -97,7 +107,7 @@ build CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj: ASM_COMP
 #############################################
 # Link the executable Project-MorningStar.elf
 
-build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj | lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a lib/CRC_Operations-DD/libcrc-ops.a stm32f401xe_flash.ld || lib/CRC_Operations-DD/libcrc-ops.a lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a
+build Project-MorningStar.elf: C_EXECUTABLE_LINKER__Project-MorningStar_Debug CMakeFiles/Project-MorningStar.dir/Src/syscall.c.obj CMakeFiles/Project-MorningStar.dir/Src/sysmem.c.obj CMakeFiles/Project-MorningStar.dir/Src/main.c.obj CMakeFiles/Project-MorningStar.dir/Src/startup_stm32f401xx.S.obj CMakeFiles/Project-MorningStar.dir/Src/bootloader.c.obj | lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a lib/CRC_Operations-DD/libcrc-ops.a stm32f401xe_flash.ld || lib/CRC_Operations-DD/libcrc-ops.a lib/Flash_Operations-DD/libflash-ops.a lib/SysTick_Operations-DD/libsystick-ops.a lib/USART2_SP-DD/libserial-pc-ops.a
   CONFIG = Debug
   FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
   LINK_FLAGS = -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -TD:/_Programming/Firmware/Project-MorningStar/build/Debug/stm32f401xe_flash.ld -Wl,-Map=D:/_Programming/Firmware/Project-MorningStar/build/Debug/Project-MorningStar.map -u _printf_float --specs=nosys.specs -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group -Wl,-z,max-page-size=8 -Wl,--print-memory-usage
@@ -150,8 +160,8 @@ build cmake_object_order_depends_target_flash-ops: phony || .
 build lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir/flash-ops.c.obj: C_COMPILER__flash-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/flash-ops.c || cmake_object_order_depends_target_flash-ops
   CONFIG = Debug
   DEP_FILE = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir\flash-ops.c.obj.d
-  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc
   OBJECT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
   OBJECT_FILE_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
   TARGET_SUPPORT_DIR = lib\Flash_Operations-DD\CMakeFiles\flash-ops.dir
@@ -215,8 +225,8 @@ build cmake_object_order_depends_target_systick-ops: phony || .
 build lib/SysTick_Operations-DD/CMakeFiles/systick-ops.dir/systick-ops.c.obj: C_COMPILER__systick-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD/systick-ops.c || cmake_object_order_depends_target_systick-ops
   CONFIG = Debug
   DEP_FILE = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir\systick-ops.c.obj.d
-  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc
   OBJECT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
   OBJECT_FILE_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
   TARGET_SUPPORT_DIR = lib\SysTick_Operations-DD\CMakeFiles\systick-ops.dir
@@ -280,8 +290,8 @@ build cmake_object_order_depends_target_serial-pc-ops: phony || .
 build lib/USART2_SP-DD/CMakeFiles/serial-pc-ops.dir/serial-PC.c.obj: C_COMPILER__serial-pc-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/serial-PC.c || cmake_object_order_depends_target_serial-pc-ops
   CONFIG = Debug
   DEP_FILE = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir\serial-PC.c.obj.d
-  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc
   OBJECT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
   OBJECT_FILE_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
   TARGET_SUPPORT_DIR = lib\USART2_SP-DD\CMakeFiles\serial-pc-ops.dir
@@ -345,8 +355,8 @@ build cmake_object_order_depends_target_crc-ops: phony || .
 build lib/CRC_Operations-DD/CMakeFiles/crc-ops.dir/crc-ops.c.obj: C_COMPILER__crc-ops_unscanned_Debug D$:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD/crc-ops.c || cmake_object_order_depends_target_crc-ops
   CONFIG = Debug
   DEP_FILE = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir\crc-ops.c.obj.d
-  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment
-  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD
+  FLAGS = -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb
+  INCLUDES = -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc
   OBJECT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
   OBJECT_FILE_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir
   TARGET_SUPPORT_DIR = lib\CRC_Operations-DD\CMakeFiles\crc-ops.dir

@@ -25,25 +25,31 @@
 },
 {
   "directory": "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
-  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -o lib\\Flash_Operations-DD\\CMakeFiles\\flash-ops.dir\\flash-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\Flash_Operations-DD\\flash-ops.c",
+  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX -ID:/_Programming/Firmware/Project-MorningStar/Inc -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -o CMakeFiles\\Project-MorningStar.dir\\Src\\bootloader.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\Src\\bootloader.c",
+  "file": "D:/_Programming/Firmware/Project-MorningStar/Src/bootloader.c",
+  "output": "D:/_Programming/Firmware/Project-MorningStar/build/Debug/CMakeFiles/Project-MorningStar.dir/Src/bootloader.c.obj"
+},
+{
+  "directory": "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
+  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o lib\\Flash_Operations-DD\\CMakeFiles\\flash-ops.dir\\flash-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\Flash_Operations-DD\\flash-ops.c",
   "file": "D:/_Programming/Firmware/Project-MorningStar/lib/Flash_Operations-DD/flash-ops.c",
   "output": "D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir/flash-ops.c.obj"
 },
 {
   "directory": "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
-  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -o lib\\SysTick_Operations-DD\\CMakeFiles\\systick-ops.dir\\systick-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\SysTick_Operations-DD\\systick-ops.c",
+  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o lib\\SysTick_Operations-DD\\CMakeFiles\\systick-ops.dir\\systick-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\SysTick_Operations-DD\\systick-ops.c",
   "file": "D:/_Programming/Firmware/Project-MorningStar/lib/SysTick_Operations-DD/systick-ops.c",
   "output": "D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/SysTick_Operations-DD/CMakeFiles/systick-ops.dir/systick-ops.c.obj"
 },
 {
   "directory": "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
-  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -o lib\\USART2_SP-DD\\CMakeFiles\\serial-pc-ops.dir\\serial-PC.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\USART2_SP-DD\\serial-PC.c",
+  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o lib\\USART2_SP-DD\\CMakeFiles\\serial-pc-ops.dir\\serial-PC.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\USART2_SP-DD\\serial-PC.c",
   "file": "D:/_Programming/Firmware/Project-MorningStar/lib/USART2_SP-DD/serial-PC.c",
   "output": "D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/USART2_SP-DD/CMakeFiles/serial-pc-ops.dir/serial-PC.c.obj"
 },
 {
   "directory": "D:/_Programming/Firmware/Project-MorningStar/build/Debug",
-  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -o lib\\CRC_Operations-DD\\CMakeFiles\\crc-ops.dir\\crc-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\CRC_Operations-DD\\crc-ops.c",
+  "command": "C:\\Users\\jayan\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\15.3.1+st.1\\bin\\arm-none-eabi-gcc.exe -ID:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD -ID:/_Programming/Firmware/Project-MorningStar/Inc -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o lib\\CRC_Operations-DD\\CMakeFiles\\crc-ops.dir\\crc-ops.c.obj -c D:\\_Programming\\Firmware\\Project-MorningStar\\lib\\CRC_Operations-DD\\crc-ops.c",
   "file": "D:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD/crc-ops.c",
   "output": "D:/_Programming/Firmware/Project-MorningStar/build/Debug/lib/CRC_Operations-DD/CMakeFiles/crc-ops.dir/crc-ops.c.obj"
 }

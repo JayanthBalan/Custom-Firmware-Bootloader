@@ -12,11 +12,13 @@
 		"commands" : 
 		[
 			"add_library",
+			"target_compile_options",
 			"target_include_directories"
 		],
 		"files" : 
 		[
-			"lib/CRC_Operations-DD/CMakeLists.txt"
+			"lib/CRC_Operations-DD/CMakeLists.txt",
+			"CMakeLists.txt"
 		],
 		"nodes" : 
 		[
@@ -30,10 +32,25 @@
 				"parent" : 0
 			},
 			{
+				"file" : 1
+			},
+			{
 				"command" : 1,
+				"file" : 1,
+				"line" : 56,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
 				"file" : 0,
 				"line" : 3,
 				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 50,
+				"parent" : 2
 			}
 		]
 	},
@@ -49,13 +66,33 @@
 			[
 				{
 					"fragment" : "-fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-mcpu=cortex-m4"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-mfpu=fpv4-sp-d16"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-mfloat-abi=hard"
+				},
+				{
+					"backtrace" : 3,
+					"fragment" : "-mthumb"
 				}
 			],
 			"includes" : 
 			[
 				{
-					"backtrace" : 2,
+					"backtrace" : 4,
 					"path" : "D:/_Programming/Firmware/Project-MorningStar/lib/CRC_Operations-DD"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "D:/_Programming/Firmware/Project-MorningStar/Inc"
 				}
 			],
 			"language" : "C",

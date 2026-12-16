@@ -3,7 +3,7 @@
 #define SYSTICK_OPS_H
 
 #include <stdint.h>
-#include "core_cm4.h"
+#include "stm32f4xx.h"
 
 #define CYCLES_PER_US 16UL
 

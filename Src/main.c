@@ -29,6 +29,8 @@ int main(void) {
     uart2_init(UART_BAUDRATE);
     systick_init(SYSTICK_UNIT_TIME);
 
+    uart2_write((const void*)"---Bootloader---\n", 17);
+
     uint8_t startup_mode = 0U;
     uint32_t startTime = systick_gettime();
     while((systick_gettime() - startTime) < FIRMWARE_FLASH_IDLE_TIME) {
@@ -116,7 +118,7 @@ uint8_t crc_check(uint32_t crc_value, const uint8_t *array, uint16_t size) {
 }
 
 static inline uint8_t bootloader_validate_application(void) {
-    uint32_t firm_marker = FIRMWARE_INVALID_DEFAULT_MARKER;
+    uint32_t firm_marker;
     if(flash_read(FIRMWARE_MARKER_ADDR, (void*)&firm_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t))) {
         return 1U;
     }

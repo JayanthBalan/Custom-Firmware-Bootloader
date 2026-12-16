@@ -43,10 +43,17 @@ add_subdirectory(lib/SysTick_Operations-DD)
 add_subdirectory(lib/USART2_SP-DD)
 add_subdirectory(lib/CRC_Operations-DD)
 
+set(PROJECT_INC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Inc")
+target_include_directories(flash-ops PRIVATE ${PROJECT_INC_DIR})
+target_include_directories(systick-ops PRIVATE ${PROJECT_INC_DIR})
+target_include_directories(serial-pc-ops PRIVATE ${PROJECT_INC_DIR})
+target_include_directories(crc-ops PRIVATE ${PROJECT_INC_DIR})
+
 # Compiler options
-target_compile_options(${PROJECT_NAME} PRIVATE
-  # User defined compiler options
-)
+target_compile_options(flash-ops PRIVATE -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb)
+target_compile_options(systick-ops PRIVATE -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb)
+target_compile_options(serial-pc-ops PRIVATE -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb)
+target_compile_options(crc-ops PRIVATE -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb)
 
 # Add additional defined symbols
 target_compile_definitions(${PROJECT_NAME} PRIVATE

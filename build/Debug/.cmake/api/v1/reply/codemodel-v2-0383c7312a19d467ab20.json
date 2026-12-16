@@ -115,35 +115,35 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "Project-MorningStar::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Project-MorningStar-Debug-a13f0a8cbe845175d360.json",
+					"jsonFile" : "target-Project-MorningStar-Debug-e43d3e08b8c3db8f5575.json",
 					"name" : "Project-MorningStar",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 4,
 					"id" : "crc-ops::@e342ede61c17ff232b65",
-					"jsonFile" : "target-crc-ops-Debug-ab5b077dc66424cea500.json",
+					"jsonFile" : "target-crc-ops-Debug-9764c3a2238e1b775693.json",
 					"name" : "crc-ops",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "flash-ops::@9820d4f70554d46ca88a",
-					"jsonFile" : "target-flash-ops-Debug-4de1a13f99a9ad457ecf.json",
+					"jsonFile" : "target-flash-ops-Debug-3ba8354375d2574235d5.json",
 					"name" : "flash-ops",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 3,
 					"id" : "serial-pc-ops::@32e2caaa8d7b18011128",
-					"jsonFile" : "target-serial-pc-ops-Debug-5b9070b1cbaaec34273a.json",
+					"jsonFile" : "target-serial-pc-ops-Debug-5aef581b518ee3cd5130.json",
 					"name" : "serial-pc-ops",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 2,
 					"id" : "systick-ops::@70b082fd0c4bd0fd5525",
-					"jsonFile" : "target-systick-ops-Debug-fdc087ac1e478189bf11.json",
+					"jsonFile" : "target-systick-ops-Debug-aef8cd38def4f1b3335e.json",
 					"name" : "systick-ops",
 					"projectIndex" : 0
 				}
