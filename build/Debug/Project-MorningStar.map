@@ -921,10 +921,10 @@ LOAD C:/Users/jayan/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+s
 .rodata         0x08000ff4       0x14
                 0x08000ff4                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x08000ff4       0x11 CMakeFiles/Project-MorningStar.dir/Src/main.c.obj
+ .rodata        0x08000ff4       0x12 CMakeFiles/Project-MorningStar.dir/Src/main.c.obj
  *(.rodata*)
                 0x08001008                        . = ALIGN (0x4)
- *fill*         0x08001005        0x3 
+ *fill*         0x08001006        0x2 
 
 .ARM.extab      0x08001008        0x0
                 0x08001008                        . = ALIGN (0x4)
