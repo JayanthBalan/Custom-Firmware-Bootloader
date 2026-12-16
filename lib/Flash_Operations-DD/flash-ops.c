@@ -62,11 +62,11 @@ static uint8_t erase_sector(uint8_t sector) {
     FLASH->CR |= FLASH_CR_STRT;
     flash_bsy_wait();
     if(error_detect() != 0U) {
-        FLASH->CR &= ~FLASH_CR_SER;
+        FLASH->CR &= ~(FLASH_CR_SER | FLASH_CR_STRT);
         return 1U;
     }
 
-    FLASH->CR &= ~FLASH_CR_SER;
+    FLASH->CR &= ~(FLASH_CR_SER | FLASH_CR_STRT);
     return 0U;
 }
 

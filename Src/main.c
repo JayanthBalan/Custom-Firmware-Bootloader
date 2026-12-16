@@ -48,7 +48,7 @@ int main(void) {
         if(firm_out == -1) {
             while(1);
         }
-        firm_out = 3;
+        firm_out = 4;
     }
     if(firm_out > 0) {
         NVIC_SystemReset();
@@ -152,7 +152,16 @@ int8_t firmware_flashing(void) {
     uint16_t packet_idx = 0U;
 
     flash_init();
-    while(flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7) != 0U);
+    uint8_t retry = 0U;
+    uint8_t erase_stat;
+    do {
+        retry++;
+        erase_stat = flash_erase_sectors(FLASH_SECTOR_OPT_2 | FLASH_SECTOR_OPT_3 | FLASH_SECTOR_OPT_4 | FLASH_SECTOR_OPT_5 | FLASH_SECTOR_OPT_6 | FLASH_SECTOR_OPT_7);
+    } while((retry < 3U) && (erase_stat != 0U));
+    if(erase_stat != 0U) {
+        flash_init();
+        return 4;
+    }
     
     crc_init();
 
@@ -173,7 +182,7 @@ int8_t firmware_flashing(void) {
             operation_status = 1U;
             continue;
         }
-        if((flash_wr_addr >= FIRMWARE_MARKER_ADDR) || (flash_wr_addr >= (FIRMWARE_MARKER_ADDR - packet.chunk_size))) {
+        if((flash_wr_addr >= FIRMWARE_MARKER_ADDR) || (packet.chunk_size > (FIRMWARE_MARKER_ADDR - flash_wr_addr))) {
             uart2_put_8b(UART2_FIRM_SIZE_OV);
             flash_deinit();
             crc_deinit();
@@ -200,7 +209,11 @@ int8_t firmware_flashing(void) {
     } while(packet_command != LAST_CHUNK);
 
     uint32_t valid_marker = FIRMWARE_VALID_MARKER;
-    while(flash_write(FIRMWARE_MARKER_ADDR, (const void*)&valid_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t)));
+    if(flash_write(FIRMWARE_MARKER_ADDR, (const void*)&valid_marker, ((uint32_t)sizeof(uint32_t))) != ((uint32_t)sizeof(uint32_t))) {
+        flash_deinit();
+        crc_deinit();
+        return 1;
+    }
 
     flash_deinit();
     crc_deinit();
