@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-STM32 UART firmware uploader for Project-MorningStar.
+STM32 UART firmware uploader.
 
-Requires: pyserial
-
-The packet format mirrors the ARM GCC firmware_packet_t:
+Firmware Packets Format:
     uint32_t crc32;
     uint16_t chunk_size;
     uint16_t chunk_idx;
@@ -293,10 +291,7 @@ def transmit_final_packet(
 
 
 def main() -> int:
-    print("======================================")
-    print(" STM32 UART Firmware Uploader")
-    print(" Project-MorningStar")
-    print("======================================")
+    print("STM32 UART Firmware Uploader")
 
     if PACKET_SIZE != 268:
         raise RuntimeError(

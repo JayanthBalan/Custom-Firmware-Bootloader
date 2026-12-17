@@ -5,15 +5,11 @@
 31	338	8191444188943842	lib/CRC_Operations-DD/CMakeFiles/crc-ops.dir/crc-ops.c.obj	e383640a06a4673a
 5	437	8191444188686139	lib/Flash_Operations-DD/CMakeFiles/flash-ops.dir/flash-ops.c.obj	bed55c00a7db8891
 22	373	8191444188853498	lib/USART2_SP-DD/CMakeFiles/serial-pc-ops.dir/serial-PC.c.obj	c72f2ec240de5f2c
-17	377	8191441844152753	CMakeFiles/Project-MorningStar.dir/Src/main.c.obj	76e0cf3504c8eee9
+5	359	8191950636558554	CMakeFiles/Project-MorningStar.dir/Src/main.c.obj	76e0cf3504c8eee9
 338	748	8191444192012460	lib/CRC_Operations-DD/libcrc-ops.a	1bc4561536b1abba
 373	780	8191444192361204	lib/USART2_SP-DD/libserial-pc-ops.a	553f32b17def3f7c
 437	795	8191444193006726	lib/Flash_Operations-DD/libflash-ops.a	cd94e4b10b7693c7
 13	299	8191444188768554	lib/SysTick_Operations-DD/CMakeFiles/systick-ops.dir/systick-ops.c.obj	4333866de01b532e
 300	748	8191444191645801	lib/SysTick_Operations-DD/libsystick-ops.a	197e45076d9c4582
 10	455	8191446923079620	CMakeFiles/Project-MorningStar.dir/Src/bootloader.c.obj	d5dc6735e30e4187
-456	711	8191446927546035	Project-MorningStar.elf	c7ea7becd30d1725
-8	475	8191449510573449	CMakeFiles/Project-MorningStar.dir/Src/main.c.obj	76e0cf3504c8eee9
-476	711	8191449515256636	Project-MorningStar.elf	c7ea7becd30d1725
-6	391	8191450765652548	CMakeFiles/Project-MorningStar.dir/Src/main.c.obj	76e0cf3504c8eee9
-392	626	8191450769505948	Project-MorningStar.elf	c7ea7becd30d1725
+360	521	8191950640100691	Project-MorningStar.elf	c7ea7becd30d1725
